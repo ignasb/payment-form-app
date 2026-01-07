@@ -1,0 +1,21 @@
+{
+  "lt": "Lietuvių",
+  "en": "English",
+  "paymentForm": {
+    "title": "Make a payment",
+    "payerAccount": "Payer Account",
+    "payeeAccount": "Payee Account",
+    "payeeName": "Payee Name",
+    "paymentPurpose": "Payment Purpose",
+    "paymentAmount": "Payment Amount",
+    "amount": "Amount",
+    "description": "Description",
+    "submitButton": "Submit Payment",
+    "errors": {
+      "required": "This field is required",
+      "invalidAmount": "Please enter a valid amount",
+      "minAmount": "Amount must be greater than 0",
+      "maxLength": "Maximum length exceeded"
+    }
+  }
+}

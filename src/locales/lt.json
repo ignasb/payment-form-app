@@ -1,0 +1,22 @@
+{
+  "lt": "Lietuvių",
+  "en": "English",
+  "currentLanguage": "Lietuvių",
+  "paymentForm": {
+    "title": "Atlikite mokėjimą",
+    "payerAccount": "Mokėtojo sąskaita",
+    "payeeAccount": "Gavėjo sąskaita",
+    "payeeName": "Gavėjo vardas",
+    "paymentPurpose": "Mokėjimo paskirtis",
+    "paymentAmount": "Mokėjimo suma",
+    "amount": "Suma",
+    "description": "Aprašymas",
+    "submitButton": "Pateikti mokėjimą",
+    "errors": {
+      "required": "Šis laukas yra privalomas",
+      "invalidAmount": "Prašome įvesti teisingą sumą",
+      "minAmount": "Suma turi būti didesnė nei 0",
+      "maxLength": "Viršytas maksimalus ilgis"
+    }
+  }
+}

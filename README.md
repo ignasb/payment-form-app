@@ -1,4 +1,34 @@
-# React + TypeScript + Vite
+# Project notes
+
+## Project Description
+
+This is a **Payment Form Application** built with React, TypeScript, and Vite. The application provides a user-friendly
+interface for creating payment transactions with comprehensive validation and internationalization support.
+
+### Key Features
+
+- **Payment Form with Validation**: Create payments with payer account selection, payee IBAN input, payee name, payment
+  purpose, and amount fields
+- **IBAN Validation**: Client-side and API-based IBAN validation with real-time formatting
+- **Multi-language Support**: Internationalization (i18n) with dynamic language switching
+- **Account Balance Checking**: Prevents transactions exceeding available account balance
+- **Currency Formatting**: Locale-aware currency display using Intl API
+- **MUI Components**: Material-UI based custom form components with React Hook Form integration
+
+### Tech Stack
+
+- **Frontend Framework**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **UI Library**: Material-UI (MUI)
+- **Form Management**: React Hook Form
+- **Validation**: Zod schema validation
+- **Internationalization**: i18next
+- **Code Quality**: ESLint
+
+### Project Structure
+
+# Technical notes
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

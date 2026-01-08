@@ -15,7 +15,9 @@
       "required": "This field is required",
       "invalidAmount": "Please enter a valid amount",
       "minAmount": "Amount must be greater than 0",
-      "maxLength": "Maximum length exceeded"
+      "maxLength": "Maximum length exceeded",
+      "invalidIban": "Invalid IBAN format",
+      "insufficientFunds": "Insufficient funds. Maximum amount: {{max}}"
     }
   }
 }

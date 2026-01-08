@@ -1,9 +1,9 @@
-import {Box, FormControl, FormHelperText, InputLabel, MenuItem, Select, Typography} from "@mui/material";
+import {Autocomplete, Box, FormControl, TextField, Typography} from "@mui/material";
 import {type Control, Controller} from "react-hook-form";
-import type {ReactElement} from "react";
 import formatCurrencyIntl from "../utils/formatCurrencyIntl.ts";
 import {localesMap} from "../utils/localesMap.ts";
 import type {Language} from "../types";
+import formatIban from "../utils/formatIban.ts";
 
 type PayerAccount = {
     iban: string;
@@ -16,7 +16,6 @@ type MuiAccountSelectFieldProps = {
     label: string;
     control: Control<any>;
     selectOptions: PayerAccount[];
-    children?: ReactElement;
     language: Language
 }
 
@@ -36,30 +35,47 @@ export default function MuiAccountSelectField(props: MuiAccountSelectFieldProps)
         <Controller
             name="payerAccount"
             control={control}
-            render={({field, fieldState: {error}}) => (
+            render={({field: {onChange, value, ...field}, fieldState: {error}}) => (
                 <FormControl fullWidth margin="normal" error={!!error?.message}>
-                    <InputLabel id="payer-account-label">Payer Account</InputLabel>
-                    <Select
+                    <Autocomplete
                         {...field}
-                        labelId="payer-account-label"
-                        label={label}
-                    >
-                        {selectOptions?.map((account) => (
-                            <MenuItem key={account.id} value={account.iban}>
+                        options={selectOptions}
+                        value={selectOptions.find(({ iban }) => iban === value) || null}
+                        onChange={(_, newValue) => {
+                            onChange(newValue?.iban || '');
+                        }}
+                        filterOptions={(options, state) => {
+                            // Sanitize the user's input (remove spaces)
+                            const query = state.inputValue.replace(/\s/g, '').toUpperCase();
+
+                            return options.filter((option) =>
+                                // Check if the raw IBAN contains the sanitized query
+                                option.iban.replace(/\s/g, '').toUpperCase().includes(query)
+                            );
+                        }}
+                        getOptionLabel={({iban}) => formatIban(iban)}
+                        isOptionEqualToValue={({iban: optionIban}, {iban: valueIban}) => optionIban === valueIban}
+                        renderOption={(props, {id, iban, balance}) => (
+                            <li {...props} key={id}>
                                 <Box>
                                     <Typography fontWeight="bold">
-                                        {account.iban}
+                                        {formatIban(iban)}
                                     </Typography>
-                                    <Typography color={account.balance > 0 ? 'success.main' : 'error.main'}>
-                                        {formatCurrencyIntl(account.balance, currentLocale)}
+                                    <Typography color={balance > 0 ? 'success.main' : 'error.main'}>
+                                        {formatCurrencyIntl(balance, currentLocale)}
                                     </Typography>
                                 </Box>
-                            </MenuItem>
-                        ))}
-                    </Select>
-                    {error && (
-                        <FormHelperText>{error.message}</FormHelperText>
-                    )}
+                            </li>
+                        )}
+                        renderInput={(params) => (
+                            <TextField
+                                {...params}
+                                label={label}
+                                error={!!error?.message}
+                                helperText={error?.message}
+                            />
+                        )}
+                    />
                 </FormControl>
             )}
         />

@@ -1,7 +1,4 @@
-export type SelectOption = {
-    value: string;
-    label: string;
-}
-
 export type Language = 'en' | 'lt';
+
+export type SupportedLocales = 'en-GB' | 'lt-LT';
 

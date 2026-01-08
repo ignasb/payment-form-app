@@ -1,5 +1,5 @@
-import {TextField, type TextFieldProps} from "@mui/material";
-import {type Control, Controller, type RegisterOptions} from "react-hook-form";
+import {CircularProgress, InputAdornment, TextField, type TextFieldProps} from "@mui/material";
+import {type Control, Controller, type RegisterOptions, useFormState} from "react-hook-form";
 
 type MuiTextFieldProps = {
     // might be not required
@@ -25,6 +25,9 @@ export default function MuiTextField(props: MuiTextFieldProps) {
         ...rest
     } = props;
 
+    const { validatingFields } = useFormState({ control, name });
+    const isLoading = !!validatingFields[name];
+
     return <Controller
         name={name}
         control={control}
@@ -42,6 +45,21 @@ export default function MuiTextField(props: MuiTextFieldProps) {
                 error={invalid}
                 helperText={error?.message}
                 {...rest}
+                slotProps={{
+                    ...rest.slotProps,
+                    input: {
+                        ...rest.slotProps?.input,
+                        endAdornment: (
+                            <>
+                                {isLoading ? (
+                                    <InputAdornment position="end">
+                                        <CircularProgress color="inherit" size={20} />
+                                    </InputAdornment>
+                                ) : null}
+                            </>
+                        ),
+                    },
+                }}
             />
         )}
     />;

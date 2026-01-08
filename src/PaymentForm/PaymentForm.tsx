@@ -1,16 +1,16 @@
 import {useForm} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {Box, Container, Paper, Typography,} from '@mui/material';
-import MuiAccountSelectField from "../components/MuiAccountSelectField.tsx";
-import MuiTextField from "../components/MuiTextField.tsx";
-import MuiSubmitButton from "../components/MuiSubmitButton.tsx";
+import MuiAccountSelectField from "./components/MuiAccountSelectField/MuiAccountSelectField.tsx";
+import MuiTextField from "../components/common/MuiTextField/MuiTextField.tsx";
+import MuiSubmitButton from "../components/common/MuiSubmitButton/MuiSubmitButton.tsx";
 import {Trans, useTranslation} from "react-i18next";
-import LanguageSelect from "../components/LanguageSelect.tsx";
+import LanguageSelect from "../components/common/LanguageSelect/LanguageSelect.tsx";
 import payerAccounts from "../const/payerAccounts.ts";
 import type {Language} from "../types";
-import {IbanFormatter} from "../components/IbanFormatInput.tsx";
+import {IbanFormatter} from "./components/IbanFormatInput/IbanFormatInput.tsx";
 import {getPaymentSchema, type PaymentFormData} from "./schema/paymentFormSchema.ts";
-import {CurrencyFormatInput} from "../components/CurrencyFormatInput.tsx";
+import {CurrencyFormatInput} from "./components/CurrencyFormatInput/CurrencyFormatInput.tsx";
 import {useEffect} from "react";
 
 export default function PaymentForm() {

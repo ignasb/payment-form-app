@@ -1,6 +1,6 @@
 import type {NumericFormatProps} from 'react-number-format';
 import {NumericFormat} from 'react-number-format';
-import {getLocaleSeparators} from '../utils/getLocaleSeparators';
+import {getLocaleSeparators} from '../../../utils/getLocaleSeparators.ts';
 import {forwardRef} from "react";
 
 type CurrencyFormatInputProps = {

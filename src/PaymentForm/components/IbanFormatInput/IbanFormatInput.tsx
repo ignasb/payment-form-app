@@ -1,5 +1,5 @@
 import {type ChangeEvent, forwardRef} from 'react';
-import formatIban from "../utils/formatIban.ts";
+import formatIban from "../../../utils/formatIban.ts";
 
 type IbanFormatterProps = {
     onChange: (event: { target: { name: string; value: string } }) => void;

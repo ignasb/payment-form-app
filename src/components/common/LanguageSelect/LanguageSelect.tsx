@@ -2,9 +2,9 @@ import {useState} from 'react';
 import {Box, Button, Menu, MenuItem, Typography} from '@mui/material';
 import {useTranslation} from "react-i18next";
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import ukUrl from '../assets/uk.svg';
-import ltUrl from '../assets/lt.svg';
-import type {Language} from "../types";
+import ukUrl from '../../../assets/uk.svg';
+import ltUrl from '../../../assets/lt.svg';
+import type {Language} from "../../../types";
 
 
 type LanguageItem = {

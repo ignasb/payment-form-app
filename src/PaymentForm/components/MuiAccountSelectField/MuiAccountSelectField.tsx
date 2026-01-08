@@ -1,9 +1,9 @@
 import {Autocomplete, Box, FormControl, TextField, Typography} from "@mui/material";
 import {type Control, Controller} from "react-hook-form";
-import formatCurrencyIntl from "../utils/formatCurrencyIntl.ts";
-import {localesMap} from "../utils/localesMap.ts";
-import type {Language} from "../types";
-import formatIban from "../utils/formatIban.ts";
+import formatCurrencyIntl from "../../../utils/formatCurrencyIntl.ts";
+import {localesMap} from "../../../utils/localesMap.ts";
+import type {Language} from "../../../types";
+import formatIban from "../../../utils/formatIban.ts";
 
 type PayerAccount = {
     iban: string;

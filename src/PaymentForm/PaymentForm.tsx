@@ -62,6 +62,7 @@ export default function PaymentForm() {
                         control={control}
                         selectOptions={payerAccounts}
                         language={currentLanguage}
+                        validationTrigger={trigger}
                     />
                     <MuiTextField
                         name="payeeName"

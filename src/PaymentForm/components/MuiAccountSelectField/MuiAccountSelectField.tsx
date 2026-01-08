@@ -1,9 +1,10 @@
 import {Autocomplete, Box, FormControl, TextField, Typography} from "@mui/material";
-import {type Control, Controller} from "react-hook-form";
+import {type Control, Controller, useFormState, type UseFormTrigger} from "react-hook-form";
 import formatCurrencyIntl from "../../../utils/formatCurrencyIntl.ts";
 import {localesMap} from "../../../utils/localesMap.ts";
 import type {Language} from "../../../types";
 import formatIban from "../../../utils/formatIban.ts";
+import type {PaymentFormData} from "../../schema/paymentFormSchema.ts";
 
 type PayerAccount = {
     iban: string;
@@ -16,7 +17,8 @@ type MuiAccountSelectFieldProps = {
     label: string;
     control: Control<any>;
     selectOptions: PayerAccount[];
-    language: Language
+    language: Language;
+    validationTrigger: UseFormTrigger<PaymentFormData>
 }
 
 export default function MuiAccountSelectField(props: MuiAccountSelectFieldProps) {
@@ -26,10 +28,12 @@ export default function MuiAccountSelectField(props: MuiAccountSelectFieldProps)
         label,
         selectOptions,
         language,
+        validationTrigger,
         ...rest
     } = props;
 
     const currentLocale = localesMap.get(language) ?? 'en-GB';
+    const { isSubmitted } = useFormState({control, name});
 
     return (
         <Controller
@@ -43,6 +47,7 @@ export default function MuiAccountSelectField(props: MuiAccountSelectFieldProps)
                         value={selectOptions.find(({iban}) => iban === value) || null}
                         onChange={(_, newValue) => {
                             onChange(newValue?.iban || '');
+                            isSubmitted && validationTrigger(['paymentAmount']);
                         }}
                         filterOptions={(options, state) => {
                             // Sanitize the user's input (remove spaces)

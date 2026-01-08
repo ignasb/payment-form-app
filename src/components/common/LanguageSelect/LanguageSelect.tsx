@@ -41,7 +41,7 @@ export default function LanguageSelect() {
     return (
         <Box>
             <Button
-                id="language-button"
+                aria-label="select language"
                 aria-controls={open ? 'language-menu' : undefined}
                 aria-haspopup="true"
                 aria-expanded={open ? 'true' : undefined}

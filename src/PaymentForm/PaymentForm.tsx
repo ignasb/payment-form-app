@@ -105,6 +105,11 @@ export default function PaymentForm() {
                                     prefix: '€ ',
                                     decimalScale: 2,
                                     fixedDecimalScale: true,
+                                    allowNegative: false,
+                                    isAllowed: (values: { value: string }) => {
+                                        const { value } = values;
+                                        return value.length <= 14;
+                                    },
                                 },
                             },
                         }}

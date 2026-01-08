@@ -4,6 +4,10 @@ import {validateIbanApi} from "../../utils/ibanValidation.ts";
 import formatCurrencyIntl from "../../utils/formatCurrencyIntl.ts";
 import {localesMap} from "../../utils/localesMap.ts";
 import type {Language} from "../../types";
+import type {$ZodSuperRefineIssue} from "zod/v4/core";
+
+// Simple cache to store results of previous IBAN validations
+const ibanCache = new Map<string, boolean>();
 
 export const getPaymentSchema = (accounts: { balance: number, iban: string, id: string }[]) => z.object({
     payerAccount: z.string()
@@ -36,19 +40,6 @@ export const getPaymentSchema = (accounts: { balance: number, iban: string, id: 
     const currentLocale = localesMap.get(i18n.language as Language);
     const selectedAccount = accounts.find(({iban}) => iban === payerAccount);
 
-    // Basic ISO 13616 structure regex
-    const generalRegex = /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/;
-
-    if (!generalRegex.test(payeeAccount)) {
-        ctx.addIssue({
-            code: "custom",
-            message: i18n.t('paymentForm.errors.invalidIBAN'),
-            fatal: true,
-            path: ['payeeAccount'],
-        });
-        return z.NEVER;
-    }
-
     if (payerAccount === payeeAccount) {
         ctx.addIssue({
             code: "custom",
@@ -69,13 +60,32 @@ export const getPaymentSchema = (accounts: { balance: number, iban: string, id: 
         return z.NEVER;
     }
 
-    const isIBANValid = await validateIbanApi(payeeAccount);
-    if (!isIBANValid) {
-        ctx.addIssue({
-            code: "custom",
-            message: i18n.t('paymentForm.errors.invalidIBAN'),
-            path: ['payeeAccount'],
-        });
+    const validateIBANIssue = {
+        code: "custom",
+        message: i18n.t('paymentForm.errors.invalidIBAN'),
+        fatal: true,
+        path: ['payeeAccount'],
+    } as $ZodSuperRefineIssue;
+
+    if ((ibanCache.has(payeeAccount) && ibanCache.get(payeeAccount) === false) || ibanCache.has(payeeAccount) === false) {
+        // Basic ISO 13616 structure regex
+        const generalRegex = /^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/;
+
+        if (!generalRegex.test(payeeAccount)) {
+            ctx.addIssue(validateIBANIssue);
+            ibanCache.set(payeeAccount, false);
+            return z.NEVER;
+        }
+
+        const isIBANValid = await validateIbanApi(payeeAccount);
+
+        if (!isIBANValid) {
+            ctx.addIssue(validateIBANIssue);
+            ibanCache.set(payeeAccount, false);
+            return z.NEVER
+        }
+
+        ibanCache.set(payeeAccount, true);
     }
 });
 

@@ -27,8 +27,8 @@
         "maxLength": "Mokėjimo paskirtis negali viršyti {{ count }} simbolių"
       },
       "paymentAmountField": {
-        "minAmount": "Suma turi būti didesnė nei {{ minAmount }}",
-        "insufficientFunds": "Nepakanka lėšų. Maksimali suma: {{maxAmount}}"
+        "minAmount": "Suma turi būti didesnė negu arba lygi {{ minAmount }}",
+        "insufficientFunds": "Nepakanka lėšų. Sąskaitos balansas: {{maxAmount}}"
       }
     }
   }

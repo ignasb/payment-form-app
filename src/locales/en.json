@@ -27,8 +27,8 @@
         "maxLength": "Payment purpose must not exceed {{ count }} characters"
       },
       "paymentAmountField": {
-        "minAmount": "Amount must be greater than {{ minAmount }}",
-        "insufficientFunds": "Insufficient funds. Maximum amount: {{maxAmount}}"
+        "minAmount": "Amount must be greater than or equal to {{ minAmount }}",
+        "insufficientFunds": "Insufficient funds. Account balance: {{maxAmount}}"
       }
     }
   }

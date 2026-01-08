@@ -30,7 +30,7 @@ export default function PaymentForm() {
             payeeAccount: '',
             payeeName: '',
             paymentPurpose: '',
-            paymentAmount: '' as unknown as number,
+            paymentAmount: '',
         },
     });
 
@@ -64,6 +64,13 @@ export default function PaymentForm() {
                         language={currentLanguage}
                     />
                     <MuiTextField
+                        name="payeeName"
+                        label={t('paymentForm.payeeName')}
+                        control={control}
+                        fullWidth={true}
+                        margin="normal"
+                    />
+                    <MuiTextField
                         name="payeeAccount"
                         label={t('paymentForm.payeeAccount')}
                         control={control}
@@ -74,13 +81,6 @@ export default function PaymentForm() {
                                 inputComponent: IbanFormatter as any,
                             },
                         }}
-                    />
-                    <MuiTextField
-                        name="payeeName"
-                        label={t('paymentForm.payeeName')}
-                        control={control}
-                        fullWidth={true}
-                        margin="normal"
                     />
                     <MuiTextField
                         name="paymentPurpose"

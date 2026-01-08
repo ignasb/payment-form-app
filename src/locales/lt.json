@@ -15,10 +15,21 @@
     "errors": {
       "required": "Šis laukas yra privalomas",
       "invalidAmount": "Prašome įvesti teisingą sumą",
-      "minAmount": "Suma turi būti didesnė nei 0",
       "maxLength": "Viršytas maksimalus ilgis",
-      "invalidIban": "Netinkamas IBAN formatas",
-      "insufficientFunds": "Nepakanka lėšų. Maksimali suma: {{max}}"
+      "invalidIBAN": "Netinkamas IBAN formatas",
+      "samePayerAndPayeeAccount": "Mokėtojo ir gavėjo sąskaitos negali sutapti",
+      "payeeNameField": {
+        "minLength": "Įveskite gavėjo vardą",
+        "maxLength": "Gavėjo vardas negali viršyti {{count}} simbolių"
+      },
+      "paymentPurposeField": {
+        "minLength": "Mokėjimo paskirtis turi būti bent {{ count }} simbolių",
+        "maxLength": "Mokėjimo paskirtis negali viršyti {{ count }} simbolių"
+      },
+      "paymentAmountField": {
+        "minAmount": "Suma turi būti didesnė nei {{ minAmount }}",
+        "insufficientFunds": "Nepakanka lėšų. Maksimali suma: {{maxAmount}}"
+      }
     }
   }
 }

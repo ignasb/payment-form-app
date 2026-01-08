@@ -16,8 +16,20 @@
       "invalidAmount": "Please enter a valid amount",
       "minAmount": "Amount must be greater than 0",
       "maxLength": "Maximum length exceeded",
-      "invalidIban": "Invalid IBAN format",
-      "insufficientFunds": "Insufficient funds. Maximum amount: {{max}}"
+      "invalidIBAN": "Invalid IBAN format",
+      "samePayerAndPayeeAccount": "Payer and payee accounts cannot be the same",
+      "payeeNameField": {
+        "minLength": "Enter payee name",
+        "maxLength": "Payee name must not exceed {{ count }} characters"
+      },
+      "paymentPurposeField": {
+        "minLength": "Payment purpose must be at least {{ count }} characters",
+        "maxLength": "Payment purpose must not exceed {{ count }} characters"
+      },
+      "paymentAmountField": {
+        "minAmount": "Amount must be greater than {{ minAmount }}",
+        "insufficientFunds": "Insufficient funds. Maximum amount: {{maxAmount}}"
+      }
     }
   }
 }

@@ -37,6 +37,7 @@ export default function MuiTextField(props: MuiTextFieldProps) {
                 variant={variant}
                 inputRef={field.ref}
                 placeholder={label}
+                label={label}
                 {...field}
                 error={invalid}
                 helperText={error?.message}

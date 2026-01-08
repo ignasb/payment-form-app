@@ -9,7 +9,7 @@ type IbanFormatterProps = {
 
 export const IbanFormatter = forwardRef<HTMLInputElement, IbanFormatterProps>(
     (props, ref) => {
-        const { onChange, name, value = '', ...other } = props;
+        const {onChange, name, value = '', ...other} = props;
 
         const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
             const input = e.target;

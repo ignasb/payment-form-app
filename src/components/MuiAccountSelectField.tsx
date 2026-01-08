@@ -40,7 +40,7 @@ export default function MuiAccountSelectField(props: MuiAccountSelectFieldProps)
                     <Autocomplete
                         {...field}
                         options={selectOptions}
-                        value={selectOptions.find(({ iban }) => iban === value) || null}
+                        value={selectOptions.find(({iban}) => iban === value) || null}
                         onChange={(_, newValue) => {
                             onChange(newValue?.iban || '');
                         }}
@@ -75,6 +75,7 @@ export default function MuiAccountSelectField(props: MuiAccountSelectFieldProps)
                                 helperText={error?.message}
                             />
                         )}
+                        {...rest}
                     />
                 </FormControl>
             )}

@@ -1,4 +1,4 @@
-import {Button, CircularProgress, type ButtonProps} from "@mui/material";
+import {Button, type ButtonProps, CircularProgress} from "@mui/material";
 import {type Control, useFormState} from "react-hook-form";
 import type {ButtonHTMLAttributes} from "react";
 
@@ -11,8 +11,6 @@ export default function MuiSubmitButton(props: SubmitButtonProps) {
     const {label, control, variant = "contained", color = "primary", ...rest} = props;
     const {isSubmitting} = useFormState({control});
 
-    console.log(rest);
-
     return (
         <>
             <Button
@@ -20,9 +18,9 @@ export default function MuiSubmitButton(props: SubmitButtonProps) {
                 variant={variant}
                 color={color}
                 disabled={isSubmitting}
-                { ...rest }
+                {...rest}
             >
-                {!isSubmitting && <CircularProgress color="inherit" size={20} sx={{marginRight: 1}}/>}
+                {isSubmitting && <CircularProgress color="inherit" size={20} sx={{marginRight: 1}}/>}
                 {label}
             </Button>
         </>
